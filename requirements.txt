@@ -1,0 +1,80 @@
+# Server
+fastapi>=0.135
+uvicorn[standard]>=0.41
+python-dotenv>=1.1
+python-multipart>=0.0.20
+requests>=2.32
+
+# LangChain
+# NOTE: the code imports HuggingFaceEmbeddings/Chroma/ChatOllama from
+# langchain_community — these still work via compatibility shims on the
+# versions below but print LangChainDeprecationWarning. The recommended
+# fix is to install the dedicated packages and repoint the imports:
+#   langchain-huggingface  -> from langchain_huggingface import HuggingFaceEmbeddings
+#   langchain-chroma       -> from langchain_chroma import Chroma
+#   langchain-ollama       -> from langchain_ollama import ChatOllama
+langchain>=1.2
+langchain-community>=0.4
+langchain-core>=1.2
+langchain-openai>=1.1
+langchain-ollama
+
+# LLM
+openai>=1.0.0
+tiktoken
+
+# Embeddings
+sentence-transformers
+
+# Vector store (file-based, no server needed)
+chromadb
+
+# Document parsing
+pypdf
+python-docx
+
+# ── PDF OCR fallback (ingestion.py) ─────────────────────────────────────
+# Used when a PDF's standard text extraction yields near-nothing (scanned/
+# image-based PDFs) — pages get rendered as images and OCR'd instead.
+pymupdf
+pytesseract
+# Also requires the Tesseract OCR ENGINE itself, which is not a pip package —
+# install separately: https://github.com/UB-Mannheim/tesseract/wiki (Windows)
+
+# ── Echo video classifier: DICOM handling, training, inference ─────────
+# NOT optional — required for video_classifier.py, train_classifier.py,
+# preprocess_echo_3way.py, and grad_cam_visualize.py. These were previously
+# missing from this file entirely (torch was incorrectly listed as an
+# "optional LoRA-only" dependency below — it is not optional).
+pydicom
+pylibjpeg
+pylibjpeg-libjpeg
+scikit-learn
+matplotlib
+grad-cam
+numpy
+Pillow
+
+# torch/torchvision: install with the command below, NOT a plain
+# `pip install torch` — that installs a CPU-only build with no GPU support.
+# Confirmed working combination for this project: torch>=2.6.0 (needed for
+# a transformers security check when loading the bge-m3 embedding model),
+# CUDA 12.4 build:
+#   py -3.12 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# Verify after installing:
+#   py -3.12 -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+#   -> should print something like "2.6.0+cu124 True"
+torch>=2.6.0
+torchvision
+
+# ── Evaluation (evaluate_pipeline.py, evaluate_test_set.py) ────────────
+ragas
+datasets
+
+# LoRA adapter support (optional — only needed if EMBEDDING_ADAPTER_PATH is set)
+# peft
+# transformers
+
+# Testing / eval (optional — dev dependencies)
+# pytest
+# httpx
