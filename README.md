@@ -80,7 +80,7 @@ Evaluated at the validation-locked threshold (`0.60`) with **2,000-iteration pat
 
 ### 2. Installation
 ```bash
-git clone https://github.com/YOUR_USERNAME/echo-assist-rag.git
+git clone https://github.com/anthonyrogersjr/echo-assist-rag.git
 cd echo-assist-rag
 
 python -m venv .venv
